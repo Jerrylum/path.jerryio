@@ -13,6 +13,7 @@ import { isExperimentalFeaturesEnabled } from "@core/Preferences";
 import { RigidCodeGenFormatV0_1 } from "./RigidCodeGenFormatV0_1";
 import { MoveToPointCodeGenFormatV0_1 } from "./MoveToPointCodeGenFormatV0_1";
 import { LemLibTarballFormatV0_5 } from "./LemLibTarballFormatV0_5";
+import { EzTemplateFormatV3_2 } from "./EzTemplateFormatV3_2";
 
 export interface Format {
   isInit: boolean;
@@ -113,7 +114,12 @@ export interface Format {
 }
 
 export function getAllGeneralFormats(): Format[] {
-  return [new LemLibFormatV0_4(), new LemLibTarballFormatV0_5(), new PathDotJerryioFormatV0_1()];
+  return [
+    new LemLibFormatV0_4(),
+    new LemLibTarballFormatV0_5(),
+    new PathDotJerryioFormatV0_1(),
+    new EzTemplateFormatV3_2()
+  ];
 }
 
 export function getAllDeprecatedFormats(): Format[] {
