@@ -66,7 +66,9 @@ export function generateEzTemplateCode(paths: PlannedPath[], functionName: strin
   };
 
   for (const path of used) {
-    const speed = Math.round(Math.min(127, Math.max(1, Math.abs(path.speed) || 90)));
+    // 90 only when there is no number (e.g. an emptied field); 0 clamps to the minimum, 1
+    const entered = Number.isNaN(path.speed) ? 90 : Math.abs(path.speed);
+    const speed = Math.round(Math.min(127, Math.max(1, entered)));
     lines.push("", `  // ${path.name.replace(/[\r\n\\]+/g, " ")}${path.backward ? " (backward)" : ""}`);
 
     const first = path.points[0];

@@ -32,6 +32,13 @@ test("drives across a gap between paths and clamps speed", () => {
   expect(code).toContain("10_in, 127, true");
 });
 
+test("keeps speed 0 slow and defaults a missing speed", () => {
+  const withSpeed = (speed: number) => generateEzTemplateCode([{ ...path(false, [0, 0], [0, 10]), speed }]);
+
+  expect(withSpeed(0)).toContain("10_in, 1, true");
+  expect(withSpeed(NaN)).toContain("10_in, 90, true");
+});
+
 test("handles no paths", () => {
   expect(generateEzTemplateCode([])).toBe("void planned_auton() {}\n");
 });
