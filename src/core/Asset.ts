@@ -424,6 +424,18 @@ export class AssetManager {
 }
 
 const builtInAssets: FieldImageAsset<FieldImageOriginType>[] = [
+  createBuiltInFieldImage(
+    "RECF 2027 - Pinnacle (Solo)",
+    3690,
+    "/static/RECF-Pinnacle-Solo+2000px.png",
+    "RECF-Pinnacle-Solo"
+  ),
+  createBuiltInFieldImage(
+    "RECF 2027 - Pinnacle (Alliance)",
+    3690,
+    "/static/RECF-Pinnacle-Alliance+2000px.png",
+    "RECF-Pinnacle-Alliance"
+  ),
   // 3683 = 145*2.54*10 ~= 3676.528, the size of the field perimeter in Fusion 360
   // Field image file name: Competition-Season-Setup-View-Theme@SemVer.png
   createBuiltInFieldImage(
